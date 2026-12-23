@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIKE — Just Do It. | Official Concept Store</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            volt: '#CEFF00',
+            crimson: '#E63946',
+            obsidian: '#111111',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5f5f5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d1d1d1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #999;
+    }
+
+    /* Hide scrollbar for category tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Floating subtle sneaker animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(-4deg); }
+    }
+    .hero-shoe-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Modal / Drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-scale {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-[#111111] text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
+    <span>FREE SHIPPING ON ORDERS OVER $150 &nbsp;|&nbsp; USE CODE </span>
+    <button onclick="copyPromoCode()" class="underline font-bold text-[#CEFF00] hover:opacity-80 transition cursor-pointer" title="Click to copy code">NIKE10</button>
+    <span> FOR 10% OFF YOUR ORDER</span>
+  </div>
+
+  <!-- ==================== STICKY HEADER & NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Nike-inspired Swoosh Logo -->
+      <a href="#home" class="flex items-center gap-2 shrink-0 group" aria-label="Nike Home">
+        <svg class="w-12 h-6 fill-black transition-transform group-hover:scale-105" viewBox="0 0 69 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68.56 4L18.4 25.36Q12.16 28 7.92 28q-4.8 0-6.96-3.36-1.36-2.16-.8-5.48t2.96-7.08q2-3.04 6.56-8-1.6 2.56-2.24 5.28-1.2 5.12 2.16 7.52Q11.2 18 14 18q2.24 0 5.04-.72z"/>
+        </svg>
+      </a>
+
+      <!-- Center: Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-gray-800">
+        <a href="#home" onclick="filterFromNav('All')" class="hover:text-black transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all">Home</a>
+        <a href="#catalog" onclick="filterFromNav('Lifestyle')" class="hover:text-black transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all">Men</a>
+        <a href="#catalog" onclick="filterFromNav('Lifestyle')" class="hover:text-black transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all">Women</a>
+        <a href="#catalog" onclick="filterFromNav('Running')" class="hover:text-black transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all">Running</a>
+        <a href="#catalog" onclick="filterFromNav('All')" class="text-[#E63946] hover:opacity-80 transition">Sale</a>
+      </nav>
+
+      <!-- Right: Search Bar & Cart Button -->
+      <div class="flex items-center gap-3 flex-1 md:flex-initial justify-end">
+        <!-- Working Search Bar -->
+        <div class="relative w-full max-w-[200px] sm:max-w-[240px]">
+          <svg class="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search shoes..."
+            class="w-full bg-gray-100 hover:bg-gray-200/70 focus:bg-white focus:ring-2 focus:ring-black focus:outline-none rounded-full py-2 pl-9 pr-4 text-sm transition"
+            aria-label="Search shoes"
+          />
+        </div>
+
+        <!-- Cart Toggle Button -->
+        <button
+          id="cartToggleBtn"
+          onclick="openCart()"
+          class="relative p-2.5 rounded-full hover:bg-gray-100 transition shrink-0"
+          aria-label="Open shopping cart"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span
+            id="cartBadge"
+            class="absolute -top-0.5 -right-0.5 bg-black text-white text-[11px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center scale-0 transition-transform duration-200"
+          >0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-full hover:bg-gray-100 transition shrink-0"
+          aria-label="Toggle mobile menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-2 text-sm font-semibold">
+      <a href="#home" onclick="filterFromNav('All'); toggleMobileMenu();" class="block py-2 hover:text-gray-600">Home</a>
+      <a href="#catalog" onclick="filterFromNav('Lifestyle'); toggleMobileMenu();" class="block py-2 hover:text-gray-600">Men</a>
+      <a href="#catalog" onclick="filterFromNav('Lifestyle'); toggleMobileMenu();" class="block py-2 hover:text-gray-600">Women</a>
+      <a href="#catalog" onclick="filterFromNav('Running'); toggleMobileMenu();" class="block py-2 hover:text-gray-600">Running</a>
+      <a href="#catalog" onclick="filterFromNav('All'); toggleMobileMenu();" class="block py-2 text-[#E63946]">Sale</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-[#F4F4F6] via-white to-[#ECEEF2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Typography -->
+      <div class="lg:col-span-6 space-y-6 z-10 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-black text-white text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-[#CEFF00] animate-pulse"></span>
+          New Drop • Air Max & Pegasus Series
+        </div>
+        <h1 class="text-5xl sm:text-6xl xl:text-7xl font-black tracking-tighter leading-[0.95] text-black">
+          ENGINEERED <br />
+          FOR <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#111111] to-[#E63946]">SPEED.</span>
+        </h1>
+        <p class="text-gray-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+          Meet the next evolution of responsive cushioning. Lightweight ReactX foam meets iconic street style in our 2026 flagship lineup.
+        </p>
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#catalog" class="bg-black text-white hover:bg-neutral-800 px-8 py-3.5 rounded-full text-sm font-bold tracking-wide transition shadow-lg shadow-black/15">
+            Shop Now
+          </a>
+          <button onclick="openQuickView(3)" class="bg-white text-black border border-gray-300 hover:border-black px-8 py-3.5 rounded-full text-sm font-bold tracking-wide transition">
+            Explore Pegasus 41
+          </button>
+        </div>
+
+        <!-- Mini Highlights -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gray-200/80 max-w-md mx-auto lg:mx-0 text-left">
+          <div>
+            <p class="text-xl font-black text-black">13%</p>
+            <p class="text-xs text-gray-500">More Energy Return</p>
+          </div>
+          <div>
+            <p class="text-xl font-black text-black">10+</p>
+            <p class="text-xs text-gray-500">Iconic Silhouettes</p>
+          </div>
+          <div>
+            <p class="text-xl font-black text-black">Free</p>
+            <p class="text-xs text-gray-500">Ship Over $150</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="lg:col-span-6 relative flex items-center justify-center">
+        <!-- Decorative Backdrop Circle -->
+        <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#CEFF00]/30 blur-3xl -z-0"></div>
+        <div class="relative z-10 w-full max-w-lg">
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=85"
+            alt="Nike Flagship Running Sneaker"
+            class="w-full h-auto rounded-3xl shadow-2xl hero-shoe-float object-cover border border-white/60"
+            onerror="this.src='https://placehold.co/800x560/111111/CEFF00?text=NIKE+PEGASUS+41'"
+          />
+          <!-- Floating Spec Badge -->
+          <div class="absolute -bottom-4 -left-2 sm:left-4 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-xl border border-gray-100 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-black text-[#CEFF00] flex items-center justify-center font-black text-xs">
+              AIR
+            </div>
+            <div>
+              <p class="text-xs font-bold text-black">Pegasus 41 Crimson</p>
+              <p class="text-[11px] text-gray-500">ReactX + Dual Air Zoom</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATALOG: FILTERING, SORTING & PRODUCT GRID ==================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- Section Header & Controls -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-black">Featured Footwear</h2>
+        <p id="resultsCount" class="text-sm text-gray-500 mt-1">Showing 10 styles</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="categoryTabs">
+          <button data-category="All" class="category-tab active px-4 py-2 rounded-full text-sm font-semibold bg-black text-white transition shrink-0">All</button>
+          <button data-category="Running" class="category-tab px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition shrink-0">Running</button>
+          <button data-category="Lifestyle" class="category-tab px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition shrink-0">Lifestyle</button>
+          <button data-category="Basketball" class="category-tab px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition shrink-0">Basketball</button>
+          <button data-category="Training" class="category-tab px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition shrink-0">Training</button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="shrink-0">
+          <select
+            id="sortSelect"
+            class="w-full sm:w-auto bg-gray-100 hover:bg-gray-200/80 border border-transparent focus:border-black focus:bg-white rounded-full px-4 py-2 text-sm font-semibold text-gray-800 focus:outline-none cursor-pointer transition"
+            aria-label="Sort products"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-gray-50 rounded-3xl border border-dashed border-gray-300 mt-6">
+      <svg class="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+      </svg>
+      <h3 class="text-lg font-bold text-black">No shoes found</h3>
+      <p class="text-sm text-gray-500 mt-1">Try adjusting your search or category filter.</p>
+      <button onclick="resetFilters()" class="mt-4 bg-black text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-neutral-800 transition">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#111111] text-gray-400 py-14 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <svg class="w-12 h-6 fill-white mb-4" viewBox="0 0 69 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M68.56 4L18.4 25.36Q12.16 28 7.92 28q-4.8 0-6.96-3.36-1.36-2.16-.8-5.48t2.96-7.08q2-3.04 6.56-8-1.6 2.56-2.24 5.28-1.2 5.12 2.16 7.52Q11.2 18 14 18q2.24 0 5.04-.72z"/>
+        </svg>
+        <p class="text-sm leading-relaxed">Just Do It. Concept e-commerce storefront engineered for demonstration purposes with full cart & checkout simulation.</p>
+      </div>
+      <div>
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Shop</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#catalog" onclick="filterFromNav('Running')" class="hover:text-white transition">Running</a></li>
+          <li><a href="#catalog" onclick="filterFromNav('Lifestyle')" class="hover:text-white transition">Lifestyle</a></li>
+          <li><a href="#catalog" onclick="filterFromNav('Basketball')" class="hover:text-white transition">Basketball</a></li>
+          <li><a href="#catalog" onclick="filterFromNav('Training')" class="hover:text-white transition">Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Support</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white transition">Order Status</a></li>
+          <li><a href="#" class="hover:text-white transition">Shipping & Delivery</a></li>
+          <li><a href="#" class="hover:text-white transition">Returns & Exchanges</a></li>
+          <li><a href="#" class="hover:text-white transition">Size Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white text-xs font-bold uppercase tracking-widest mb-4">Promo Offer</h4>
+        <p class="text-sm mb-3">Use code <span class="text-[#CEFF00] font-bold">NIKE10</span> at checkout to save 10% on any order.</p>
+        <button onclick="copyPromoCode()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2 rounded-full transition">
+          Copy NIKE10
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs gap-2">
+      <p>&copy; 2026 Nike Concept Store. All rights reserved.</p>
+      <p>Built with HTML, Tailwind CSS & Vanilla JS</p>
+    </div>
+  </footer>
+
+  <!-- ==================== QUICK VIEW MODAL ==================== -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm drawer-backdrop" onclick="closeQuickView()"></div>
+    <div class="relative bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 modal-scale">
+      <button
+        onclick="closeQuickView()"
+        class="absolute top-4 right-4 z-20 w-9 h-9 bg-white/90 hover:bg-black hover:text-white rounded-full flex items-center justify-center shadow-md transition"
+        aria-label="Close modal"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm opacity-0 drawer-backdrop" onclick="closeCart()"></div>
+
+    <!-- Drawer Panel -->
+    <aside id="cartPanel" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col translate-x-full drawer-panel z-10">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="text-lg font-black tracking-tight flex items-center gap-2">
+          Your Bag <span id="cartDrawerCount" class="text-sm font-medium text-gray-500">(0)</span>
+        </h3>
+        <button onclick="closeCart()" class="p-2 rounded-full hover:bg-gray-100 transition" aria-label="Close cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div class="px-6 py-3 bg-gray-50 border-b border-gray-100">
+        <p id="freeShippingText" class="text-xs font-medium text-gray-700 mb-1.5">Add $150.00 more for Free Shipping</p>
+        <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div id="freeShippingBar" class="h-full bg-black transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Cart Footer: Promo, Totals, Checkout -->
+      <div id="cartFooter" class="border-t border-gray-100 px-6 py-5 bg-white space-y-4">
+        <!-- Promo Code Input -->
+        <div class="flex gap-2">
+          <input
+            id="promoInput"
+            type="text"
+            placeholder="Promo code (e.g. NIKE10)"
+            class="flex-1 bg-gray-100 focus:bg-white focus:ring-2 focus:ring-black focus:outline-none rounded-full px-4 py-2 text-sm uppercase"
+          />
+          <button onclick="applyPromoCode()" class="bg-gray-900 hover:bg-black text-white px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wide transition">
+            Apply
+          </button>
+        </div>
+        <p id="promoMessage" class="text-xs hidden"></p>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-gray-600">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div id="discountRow" class="flex justify-between text-[#E63946] hidden">
+            <span>Discount (NIKE10)</span>
+            <span id="cartDiscount">-$0.00</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Shipping</span>
+            <span id="cartShipping">$0.00</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Estimated Tax (8%)</span>
+            <span id="cartTax">$0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-black text-black pt-2 border-t border-gray-200">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+
+        <button
+          id="checkoutBtn"
+          onclick="openCheckout()"
+          class="w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-full text-sm font-bold tracking-wide transition shadow-lg shadow-black/10 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== CHECKOUT & ORDER CONFIRMATION MODAL ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCheckout()"></div>
+    <div class="relative bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl z-10 p-6 sm:p-8">
+      <!-- Close Button -->
+      <button
+        onclick="closeCheckout()"
+        class="absolute top-5 right-5 w-9 h-9 bg-gray-100 hover:bg-black hover:text-white rounded-full flex items-center justify-center transition"
+        aria-label="Close checkout"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Step 1: Checkout Form -->
+      <div id="checkoutFormView">
+        <h2 class="text-2xl font-black tracking-tight mb-6">Checkout</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: Shipping & Payment Form -->
+          <form id="checkoutForm" onsubmit="handleCompletePurchase(event)" class="lg:col-span-7 space-y-6">
+            <!-- Shipping Address -->
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 mb-3">1. Shipping Information</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Full Name *</label>
+                  <input id="shipName" required type="text" placeholder="Jordan Taylor" class="w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address *</label>
+                  <input id="shipEmail" required type="email" placeholder="jordan@example.com" class="w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Street Address *</label>
+                  <input id="shipAddress" required type="text" placeholder="742 Evergreen Terrace" class="w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">City *</label>
+                  <input id="shipCity" required type="text" placeholder="Portland" class="w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Zip / Postal Code *</label>
+                  <input id="shipZip" required type="text" placeholder="97205" class="w-full border border-gray-300 focus:border-black focus:ring-1 focus:ring-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div>
+              <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 mb-3">2. Payment Method</h3>
+              <div class="grid grid-cols-3 gap-2 mb-4">
+                <label class="cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="card" checked onchange="togglePaymentFields()" class="peer sr-only" />
+                  <div class="border border-gray-300 peer-checked:border-black peer-checked:bg-black peer-checked:text-white rounded-xl py-2.5 text-center text-xs font-bold transition">
+                    Credit / Debit
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="paypal" onchange="togglePaymentFields()" class="peer sr-only" />
+                  <div class="border border-gray-300 peer-checked:border-black peer-checked:bg-black peer-checked:text-white rounded-xl py-2.5 text-center text-xs font-bold transition">
+                    PayPal
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="paymentMethod" value="cod" onchange="togglePaymentFields()" class="peer sr-only" />
+                  <div class="border border-gray-300 peer-checked:border-black peer-checked:bg-black peer-checked:text-white rounded-xl py-2.5 text-center text-xs font-bold transition">
+                    Cash on Delivery
+                  </div>
+                </label>
+              </div>
+
+              <!-- Card Details -->
+              <div id="cardFields" class="grid grid-cols-2 gap-3 p-4 bg-gray-50 rounded-2xl border border-gray-200">
+                <div class="col-span-2">
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Card Number</label>
+                  <input id="cardNumber" type="text" maxlength="19" placeholder="4532 •••• •••• 8910" class="w-full bg-white border border-gray-300 focus:border-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">Expiry (MM/YY)</label>
+                  <input id="cardExpiry" type="text" maxlength="5" placeholder="08/29" class="w-full bg-white border border-gray-300 focus:border-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-gray-600 mb-1">CVV</label>
+                  <input id="cardCvv" type="text" maxlength="4" placeholder="123" class="w-full bg-white border border-gray-300 focus:border-black rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+                </div>
+              </div>
+
+              <div id="altPaymentNote" class="hidden p-4 bg-gray-50 rounded-2xl border border-gray-200 text-xs text-gray-600">
+                You will complete your payment securely upon confirmation / delivery.
+              </div>
+            </div>
+
+            <button
+              id="completePurchaseBtn"
+              type="submit"
+              class="w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-full text-sm font-bold tracking-wide transition flex items-center justify-center gap-2"
+            >
+              <span>Complete Purchase</span>
+            </button>
+          </form>
+
+          <!-- Right: Order Summary Sidebar -->
+          <div class="lg:col-span-5 bg-gray-50 rounded-2xl p-5 border border-gray-200 h-fit">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-900 mb-4">Order Summary</h3>
+            <div id="checkoutItemsSummary" class="space-y-3 max-h-56 overflow-y-auto pr-1 mb-4">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="space-y-1.5 text-sm border-t border-gray-200 pt-3">
+              <div class="flex justify-between text-gray-600">
+                <span>Subtotal</span>
+                <span id="coSubtotal">$0.00</span>
+              </div>
+              <div id="coDiscountRow" class="flex justify-between text-[#E63946] hidden">
+                <span>Discount (NIKE10)</span>
+                <span id="coDiscount">-$0.00</span>
+              </div>
+              <div class="flex justify-between text-gray-600">
+                <span>Shipping</span>
+                <span id="coShipping">$0.00</span>
+              </div>
+              <div class="flex justify-between text-gray-600">
+                <span>Tax (8%)</span>
+                <span id="coTax">$0.00</span>
+              </div>
+              <div class="flex justify-between text-base font-black text-black pt-2 border-t border-gray-200">
+                <span>Total</span>
+                <span id="coTotal">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Order Confirmation Screen -->
+      <div id="orderConfirmationView" class="hidden text-center py-6 space-y-6">
+        <div class="w-16 h-16 rounded-full bg-[#CEFF00] text-black flex items-center justify-center mx-auto shadow-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-gray-500">Order Confirmed</p>
+          <h2 class="text-3xl font-black tracking-tight text-black mt-1">Thank you for your order!</h2>
+          <p class="text-sm text-gray-600 mt-2">
+            We've sent a confirmation receipt to <span id="confirmEmail" class="font-semibold text-black"></span>.
+          </p>
+        </div>
+
+        <div class="max-w-lg mx-auto bg-gray-50 rounded-2xl p-5 border border-gray-200 text-left space-y-4">
+          <div class="flex justify-between items-center border-b border-gray-200 pb-3">
+            <div>
+              <p class="text-xs text-gray-500">Order Number</p>
+              <p id="confirmOrderNumber" class="font-black text-black">#NK-00000</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-gray-500">Estimated Delivery</p>
+              <p id="confirmDeliveryDate" class="font-bold text-black">Dec 28, 2026</p>
+            </div>
+          </div>
+          <div id="confirmItemsList" class="space-y-2 text-sm">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="flex justify-between font-black text-black border-t border-gray-200 pt-3">
+            <span>Total Paid</span>
+            <span id="confirmTotalPaid">$0.00</span>
+          </div>
+        </div>
+
+        <button onclick="closeCheckout()" class="bg-black text-white hover:bg-neutral-800 px-8 py-3.5 rounded-full text-sm font-bold tracking-wide transition">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. PRODUCT CATALOG DATA (10 Realistic Nike Silhouettes)
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Air Force 1 '07",
+        category: "Lifestyle",
+        price: 115,
+        rating: 4.9,
+        reviews: 1240,
+        badge: "Bestseller",
+        image: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Triple White", "White / Black", "Bone Beige"],
+        description: "The radiance lives on in the Nike Air Force 1 '07, the b-ball OG that puts a fresh spin on what you know best: durably stitched overlays, clean finishes, and the perfect amount of flash."
+      },
+      {
+        id: 2,
+        name: "Air Jordan 1 Low",
+        category: "Lifestyle",
+        price: 115,
+        rating: 4.8,
+        reviews: 980,
+        badge: "Iconic",
+        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80",
+        colorways: ["University Red", "Panda Black/White", "Wolf Grey"],
+        description: "Inspired by the original that debuted in 1985, the Air Jordan 1 Low offers a clean, classic look that's familiar yet always fresh."
+      },
+      {
+        id: 3,
+        name: "Nike Pegasus 41",
+        category: "Running",
+        price: 140,
+        rating: 4.9,
+        reviews: 642,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Crimson Red", "Volt / Obsidian", "Glacier Blue"],
+        description: "Responsive cushioning in the Pegasus provides an energized ride for everyday road running. Experience lighter-weight energy return with dual Air Zoom units and a ReactX foam midsole."
+      },
+      {
+        id: 4,
+        name: "Nike Dunk Low Retro",
+        category: "Lifestyle",
+        price: 115,
+        rating: 4.7,
+        reviews: 1520,
+        badge: "Trending",
+        image: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Black / White", "Syracuse Orange", "Forest Green"],
+        description: "Created for the hardwood but taken to the streets, the basketball icon returns with classic details and throwback hoops flair."
+      },
+      {
+        id: 5,
+        name: "Nike Vaporfly 3",
+        category: "Running",
+        price: 260,
+        rating: 5.0,
+        reviews: 318,
+        badge: "Pro Race",
+        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Volt Green", "Phantom / Orange", "Cyber Pink"],
+        description: "Catch 'em if you can. Giving you race-day speed to conquer any distance, the Nike Vaporfly 3 is made for the chasers, the racers, and the elevated pacers."
+      },
+      {
+        id: 6,
+        name: "Nike Metcon 9",
+        category: "Training",
+        price: 150,
+        rating: 4.8,
+        reviews: 412,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Obsidian / Lime", "All Black", "Slate Grey"],
+        description: "Whatever your 'why' is for working out, the Metcon 9 makes it all worth it. We improved on the 8 with a larger Hyperlift plate and added rubber rope wrap."
+      },
+      {
+        id: 7,
+        name: "Nike Air Max 90",
+        category: "Lifestyle",
+        price: 130,
+        rating: 4.8,
+        reviews: 890,
+        badge: "Classic",
+        image: "https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Infrared", "Triple Black", "Cool Grey"],
+        description: "Nothing as fly, nothing as comfortable, nothing as proven. The Nike Air Max 90 stays true to its OG running roots with the iconic Waffle sole."
+      },
+      {
+        id: 8,
+        name: "LeBron XXI",
+        category: "Basketball",
+        price: 200,
+        rating: 4.9,
+        reviews: 276,
+        badge: "Signature",
+        image: "https://images.unsplash.com/photo-1579338559194-a162d19bf842?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Akoya Pearl", "Purple Rain", "Midnight Navy"],
+        description: "Built to keep up with open-floor attacks and rise toward the rim, the LeBron XXI features a cabling system that works with Air Zoom cushioning."
+      },
+      {
+        id: 9,
+        name: "KD 17",
+        category: "Basketball",
+        price: 150,
+        rating: 4.7,
+        reviews: 194,
+        badge: "",
+        image: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Sunrise", "Easy Money", "Black / Gold"],
+        description: "Designed for gym rats and those who insist on running it back, the KD 17 pairs a forefoot Air Zoom unit with Nike Air cushioning."
+      },
+      {
+        id: 10,
+        name: "Air Max Pulse",
+        category: "Running",
+        price: 150,
+        rating: 4.6,
+        reviews: 345,
+        badge: "New",
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80",
+        colorways: ["Cobblestone", "Photon Dust", "Crimson Pulse"],
+        description: "Inspired by the London music scene, the Air Max Pulse brings an underground touch to the iconic Air Max line with point-loaded Air cushioning."
+      }
+    ];
+
+    const AVAILABLE_SIZES = [7, 7.5, 8, 8.5, 9, 9.5, 10, 10.5, 11, 12, 13];
+    const PROMO_CODE = "NIKE10";
+    const FREE_SHIPPING_THRESHOLD = 150;
+    const FLAT_SHIPPING_RATE = 12;
+    const TAX_RATE = 0.08;
+
+    // 2. APPLICATION STATE (with localStorage persistence)
+    let state = {
+      activeCategory: "All",
+      searchQuery: "",
+      sortBy: "featured",
+      cart: JSON.parse(localStorage.getItem("nike_cart_v1") || "[]"),
+      promoApplied: JSON.parse(localStorage.getItem("nike_promo_v1") || "false"),
+      quickViewProductId: null,
+      selectedSize: null,
+      selectedColorway: null
+    };
+
+    function saveState() {
+      localStorage.setItem("nike_cart_v1", JSON.stringify(state.cart));
+      localStorage.setItem("nike_promo_v1", JSON.stringify(state.promoApplied));
+    }
+
+    // 3. HELPER FUNCTIONS
+    function formatCurrency(num) {
+      return `$${num.toFixed(2)}`;
+    }
+
+    function showToast(message, type = "default") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const bgClass = type === "error" ? "bg-[#E63946] text-white" : type === "success" ? "bg-black text-[#CEFF00]" : "bg-black text-white";
+      toast.className = `${bgClass} px-5 py-3 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 pointer-events-auto transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function copyPromoCode() {
+      const input = document.createElement("input");
+      input.value = PROMO_CODE;
+      document.body.appendChild(input);
+      input.select();
+      try {
+        document.execCommand("copy");
+        showToast("Promo code NIKE10 copied!", "success");
+      } catch (err) {
+        showToast("Use code: NIKE10 at checkout");
+      }
+      document.body.removeChild(input);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function filterFromNav(category) {
+      state.activeCategory = category;
+      updateCategoryTabUI();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      state.activeCategory = "All";
+      state.searchQuery = "";
+      state.sortBy = "featured";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "featured";
+      updateCategoryTabUI();
+      renderProducts();
+    }
+
+    function updateCategoryTabUI() {
+      document.querySelectorAll(".category-tab").forEach(btn => {
+        if (btn.dataset.category === state.activeCategory) {
+          btn.className = "category-tab active px-4 py-2 rounded-full text-sm font-semibold bg-black text-white transition shrink-0";
+        } else {
+          btn.className = "category-tab px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition shrink-0";
+        }
+      });
+    }
+
+    // 4. RENDER PRODUCTS
+    function getFilteredProducts() {
+      let list = [...PRODUCTS];
+
+      if (state.activeCategory !== "All") {
+        list = list.filter(p => p.category === state.activeCategory);
+      }
+
+      if (state.searchQuery.trim() !== "") {
+        const q = state.searchQuery.toLowerCase();
+        list = list.filter(
+          p =>
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.colorways.some(c => c.toLowerCase().includes(q))
+        );
+      }
+
+      if (state.sortBy === "price-asc") {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+      const items = getFilteredProducts();
+
+      resultsCount.textContent = `Showing ${items.length} ${items.length === 1 ? "style" : "styles"}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = items
+        .map(
+          p => `
+        <article class="group bg-white rounded-3xl border border-gray-100 overflow-hidden hover:shadow-xl hover:border-gray-200 transition-all duration-300 flex flex-col">
+          <!-- Image Container -->
+          <div class="relative aspect-[4/3] bg-[#F5F5F7] overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              loading="lazy"
+              onerror="this.src='https://placehold.co/600x450/F5F5F7/111111?text=${encodeURIComponent(p.name)}'"
+            />
+            ${
+              p.badge
+                ? `<span class="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-black text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">${p.badge}</span>`
+                : ""
+            }
+            <button
+              onclick="event.stopPropagation(); openQuickView(${p.id})"
+              class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/95 hover:bg-black hover:text-white text-black text-xs font-bold px-4 py-2 rounded-full shadow-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 whitespace-nowrap"
+            >
+              Quick View
+            </button>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide">${p.category}</p>
+              <div class="flex items-center gap-1 text-xs font-semibold text-gray-800">
+                <svg class="w-3.5 h-3.5 text-amber-400 fill-current" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span>${p.rating}</span>
+              </div>
+            </div>
+
+            <h3 onclick="openQuickView(${p.id})" class="text-base font-bold text-black hover:underline cursor-pointer line-clamp-1">${p.name}</h3>
+            <p class="text-xs text-gray-500 mt-1">${p.colorways.length} Colorways</p>
+
+            <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+              <span class="text-lg font-black text-black">$${p.price}</span>
+              <button
+                onclick="quickAddDefault(${p.id})"
+                class="bg-black hover:bg-neutral-800 text-white text-xs font-bold px-4 py-2.5 rounded-full transition flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                </svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </article>
+      `
+        )
+        .join("");
+    }
+
+    // 5. QUICK VIEW MODAL
+    function openQuickView(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      state.quickViewProductId = productId;
+      state.selectedSize = null;
+      state.selectedColorway = product.colorways[0];
+
+      const content = document.getElementById("quickViewContent");
+      content.innerHTML = `
+        <div class="bg-[#F5F5F7] flex items-center justify-center p-6 sm:p-10 rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            class="w-full max-h-80 object-cover rounded-2xl shadow-lg"
+            onerror="this.src='https://placehold.co/600x450/F5F5F7/111111?text=${encodeURIComponent(product.name)}'"
+          />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">${product.category}</span>
+            <span class="text-xs font-semibold text-gray-700">★ ${product.rating} (${product.reviews} reviews)</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-black">${product.name}</h2>
+          <p class="text-xl font-black text-black mt-2">$${product.price}</p>
+          <p class="text-sm text-gray-600 leading-relaxed mt-3">${product.description}</p>
+
+          <!-- Colorway Selection -->
+          <div class="mt-5">
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-800 mb-2">Colorway: <span id="selectedColorLabel" class="font-normal text-gray-600">${state.selectedColorway}</span></p>
+            <div class="flex flex-wrap gap-2">
+              ${product.colorways
+                .map(
+                  (c, idx) => `
+                <button
+                  type="button"
+                  onclick="selectColorway('${c.replace(/'/g, "\\'")}', this)"
+                  class="color-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${idx === 0 ? "border-black bg-black text-white" : "border-gray-300 text-gray-700 hover:border-black"}"
+                >
+                  ${c}
+                </button>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="mt-5">
+            <div class="flex justify-between items-center mb-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-gray-800">Select Size (US)</p>
+              <span id="sizeError" class="text-xs font-semibold text-[#E63946] hidden">Please select a size</span>
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
+              ${AVAILABLE_SIZES.map(
+                s => `
+                <button
+                  type="button"
+                  onclick="selectSize(${s}, this)"
+                  class="size-btn py-2 rounded-xl text-xs font-bold border border-gray-300 hover:border-black transition"
+                >
+                  ${s}
+                </button>
+              `
+              ).join("")}
+            </div>
+          </div>
+
+          <button
+            onclick="addFromQuickView()"
+            class="mt-6 w-full bg-black hover:bg-neutral-800 text-white py-3.5 rounded-full text-sm font-bold tracking-wide transition shadow-lg"
+          >
+            Add to Bag — $${product.price}
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQuickView() {
+      const modal = document.getElementById("quickViewModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function selectColorway(color, btn) {
+      state.selectedColorway = color;
+      document.getElementById("selectedColorLabel").textContent = color;
+      document.querySelectorAll(".color-btn").forEach(b => {
+        b.className = "color-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-gray-300 text-gray-700 hover:border-black transition";
+      });
+      btn.className = "color-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border border-black bg-black text-white transition";
+    }
+
+    function selectSize(size, btn) {
+      state.selectedSize = size;
+      document.getElementById("sizeError").classList.add("hidden");
+      document.querySelectorAll(".size-btn").forEach(b => {
+        b.className = "size-btn py-2 rounded-xl text-xs font-bold border border-gray-300 hover:border-black transition";
+      });
+      btn.className = "size-btn py-2 rounded-xl text-xs font-bold border border-black bg-black text-white transition";
+    }
+
+    function addFromQuickView() {
+      if (!state.selectedSize) {
+        document.getElementById("sizeError").classList.remove("hidden");
+        showToast("Please select a shoe size first", "error");
+        return;
+      }
+      const product = PRODUCTS.find(p => p.id === state.quickViewProductId);
+      addToCart(product, state.selectedSize, state.selectedColorway);
+      closeQuickView();
+      openCart();
+    }
+
+    function quickAddDefault(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      addToCart(product, 10, product.colorways[0]);
+      openCart();
+    }
+
+    // 6. SHOPPING CART LOGIC
+    function addToCart(product, size, colorway) {
+      const key = `${product.id}-${size}-${colorway}`;
+      const existing = state.cart.find(item => item.key === key);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        state.cart.push({
+          key,
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size,
+          colorway,
+          quantity: 1
+        });
+      }
+
+      saveState();
+      updateCartUI();
+      showToast(`Added ${product.name} (US ${size}) to bag`, "success");
+    }
+
+    function updateQuantity(key, delta) {
+      const item = state.cart.find(i => i.key === key);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        state.cart = state.cart.filter(i => i.key !== key);
+        showToast("Item removed from bag");
+      }
+
+      saveState();
+      updateCartUI();
+    }
+
+    function removeFromCart(key) {
+      state.cart = state.cart.filter(i => i.key !== key);
+      saveState();
+      updateCartUI();
+      showToast("Item removed from bag");
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMessage");
+      msg.classList.remove("hidden");
+
+      if (code === PROMO_CODE) {
+        state.promoApplied = true;
+        msg.textContent = "Promo code NIKE10 applied! 10% off your order.";
+        msg.className = "text-xs text-green-600 font-semibold";
+        saveState();
+        updateCartUI();
+        showToast("NIKE10 applied — 10% OFF!", "success");
+      } else {
+        state.promoApplied = false;
+        msg.textContent = "Invalid promo code. Try NIKE10.";
+        msg.className = "text-xs text-[#E63946] font-semibold";
+        saveState();
+        updateCartUI();
+      }
+    }
+
+    function calculateTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const discount = state.promoApplied ? subtotal * 0.1 : 0;
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const shipping = subtotal === 0 ? 0 : afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING_RATE;
+      const tax = afterDiscount * TAX_RATE;
+      const total = afterDiscount + shipping + tax;
+      return { subtotal, discount, shipping, tax, total };
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+      const badge = document.getElementById("cartBadge");
+      const drawerCount = document.getElementById("cartDrawerCount");
+
+      badge.textContent = totalItems;
+      if (totalItems > 0) {
+        badge.classList.remove("scale-0");
+        badge.classList.add("scale-100");
+      } else {
+        badge.classList.add("scale-0");
+        badge.classList.remove("scale-100");
+      }
+      drawerCount.textContent = `(${totalItems})`;
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutBtn = document.getElementById("checkoutBtn");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-gray-500">
+            <svg class="w-14 h-14 text-gray-300 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <p class="font-bold text-black">Your bag is empty</p>
+            <p class="text-xs mt-1 max-w-[200px]">Looks like you haven't added any sneakers yet.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        container.innerHTML = state.cart
+          .map(
+            item => `
+          <div class="flex gap-4 pb-4 border-b border-gray-100">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-20 h-20 rounded-2xl object-cover bg-gray-100 shrink-0"
+              onerror="this.src='https://placehold.co/100x100/F5F5F7/111111?text=NIKE'"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="text-sm font-bold text-black truncate">${item.name}</h4>
+                <button onclick="removeFromCart('${item.key}')" class="text-gray-400 hover:text-[#E63946] transition" aria-label="Remove item">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="text-xs text-gray-500 mt-0.5">${item.colorway} • Size US ${item.size}</p>
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center border border-gray-200 rounded-full">
+                  <button onclick="updateQuantity('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-gray-100 rounded-l-full transition">-</button>
+                  <span class="px-2.5 text-xs font-bold">${item.quantity}</span>
+                  <button onclick="updateQuantity('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-sm font-bold hover:bg-gray-100 rounded-r-full transition">+</button>
+                </div>
+                <span class="text-sm font-black text-black">${formatCurrency(item.price * item.quantity)}</span>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      // Totals & Free Shipping Bar
+      const totals = calculateTotals();
+      const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - (totals.subtotal - totals.discount));
+      const progressPct = Math.min(100, ((totals.subtotal - totals.discount) / FREE_SHIPPING_THRESHOLD) * 100);
+
+      document.getElementById("freeShippingBar").style.width = `${progressPct}%`;
+      document.getElementById("freeShippingText").textContent =
+        totals.subtotal === 0
+          ? "Add $150.00 more for Free Shipping"
+          : remainingForFree === 0
+          ? "🎉 You've unlocked FREE Shipping!"
+          : `Add ${formatCurrency(remainingForFree)} more for Free Shipping`;
+
+      document.getElementById("cartSubtotal").textContent = formatCurrency(totals.subtotal);
+      const discountRow = document.getElementById("discountRow");
+      if (state.promoApplied && totals.discount > 0) {
+        discountRow.classList.remove("hidden");
+        document.getElementById("cartDiscount").textContent = `-${formatCurrency(totals.discount)}`;
+      } else {
+        discountRow.classList.add("hidden");
+      }
+      document.getElementById("cartShipping").textContent = totals.shipping === 0 && totals.subtotal > 0 ? "FREE" : formatCurrency(totals.shipping);
+      document.getElementById("cartTax").textContent = formatCurrency(totals.tax);
+      document.getElementById("cartTotal").textContent = formatCurrency(totals.total);
+    }
+
+    function openCart() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+      drawer.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        panel.classList.remove("translate-x-full");
+      });
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+      backdrop.classList.add("opacity-0");
+      panel.classList.add("translate-x-full");
+      setTimeout(() => {
+        drawer.classList.add("hidden");
+        document.body.style.overflow = "";
+      }, 320);
+    }
+
+    // 7. CHECKOUT & ORDER CONFIRMATION FLOW
+    function openCheckout() {
+      if (state.cart.length === 0) return;
+      closeCart();
+
+      document.getElementById("checkoutFormView").classList.remove("hidden");
+      document.getElementById("orderConfirmationView").classList.add("hidden");
+
+      const totals = calculateTotals();
+      const summaryEl = document.getElementById("checkoutItemsSummary");
+      summaryEl.innerHTML = state.cart
+        .map(
+          item => `
+        <div class="flex items-center gap-3">
+          <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover bg-white border border-gray-200" />
+          <div class="flex-1 min-w-0">
+            <p class="text-xs font-bold text-black truncate">${item.name}</p>
+            <p class="text-[11px] text-gray-500">US ${item.size} • Qty ${item.quantity}</p>
+          </div>
+          <span class="text-xs font-bold text-black">${formatCurrency(item.price * item.quantity)}</span>
+        </div>
+      `
+        )
+        .join("");
+
+      document.getElementById("coSubtotal").textContent = formatCurrency(totals.subtotal);
+      const coDiscountRow = document.getElementById("coDiscountRow");
+      if (state.promoApplied && totals.discount > 0) {
+        coDiscountRow.classList.remove("hidden");
+        document.getElementById("coDiscount").textContent = `-${formatCurrency(totals.discount)}`;
+      } else {
+        coDiscountRow.classList.add("hidden");
+      }
+      document.getElementById("coShipping").textContent = totals.shipping === 0 ? "FREE" : formatCurrency(totals.shipping);
+      document.getElementById("coTax").textContent = formatCurrency(totals.tax);
+      document.getElementById("coTotal").textContent = formatCurrency(totals.total);
+
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById("checkoutModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function togglePaymentFields() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const cardFields = document.getElementById("cardFields");
+      const altNote = document.getElementById("altPaymentNote");
+      if (method === "card") {
+        cardFields.classList.remove("hidden");
+        altNote.classList.add("hidden");
+      } else {
+        cardFields.classList.add("hidden");
+        altNote.classList.remove("hidden");
+      }
+    }
+
+    function handleCompletePurchase(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("shipEmail").value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+      if (paymentMethod === "card") {
+        const cardNum = document.getElementById("cardNumber").value.replace(/\s+/g, "");
+        if (cardNum.length < 12) {
+          showToast("Please enter a valid card number", "error");
+          return;
+        }
+      }
+
+      const btn = document.getElementById("completePurchaseBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span><span>Processing Order...</span>`;
+
+      const purchasedItems = [...state.cart];
+      const finalTotals = calculateTotals();
+
+      setTimeout(() => {
+        // Generate Order Number & Estimated Delivery (+5 days)
+        const orderNum = `#NK-${Math.floor(10000 + Math.random() * 90000)}`;
+        const deliveryDate = new Date();
+        deliveryDate.setDate(deliveryDate.getDate() + 5);
+        const formattedDate = deliveryDate.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+
+        document.getElementById("confirmEmail").textContent = email;
+        document.getElementById("confirmOrderNumber").textContent = orderNum;
+        document.getElementById("confirmDeliveryDate").textContent = formattedDate;
+        document.getElementById("confirmTotalPaid").textContent = formatCurrency(finalTotals.total);
+        document.getElementById("confirmItemsList").innerHTML = purchasedItems
+          .map(
+            item => `
+          <div class="flex justify-between text-xs text-gray-700">
+            <span>${item.name} (US ${item.size}) × ${item.quantity}</span>
+            <span class="font-semibold">${formatCurrency(item.price * item.quantity)}</span>
+          </div>
+        `
+          )
+          .join("");
+
+        // Clear cart & reset button
+        state.cart = [];
+        state.promoApplied = false;
+        document.getElementById("promoInput").value = "";
+        document.getElementById("promoMessage").classList.add("hidden");
+        saveState();
+        updateCartUI();
+
+        btn.disabled = false;
+        btn.innerHTML = `<span>Complete Purchase</span>`;
+
+        document.getElementById("checkoutFormView").classList.add("hidden");
+        document.getElementById("orderConfirmationView").classList.remove("hidden");
+        showToast("Order placed successfully!", "success");
+      }, 1300);
+    }
+
+    // 8. EVENT LISTENERS & INITIALIZATION
+    document.querySelectorAll(".category-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeCategory = btn.dataset.category;
+        updateCategoryTabUI();
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    // Initial Render
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
